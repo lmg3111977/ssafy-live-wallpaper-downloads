@@ -1,54 +1,255 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>이륙하라 16기 · Windows 배경화면 다운로드</title>
-<meta name="description" content="쌓피가 날린 금빛 종이비행기를 Windows 바탕화면에서 만나세요. 설치 파일과 압축 파일, 미리보기와 복원 방법을 제공합니다.">
-<meta property="og:image" content="https://lmg3111977.github.io/ssafy-live-wallpaper-downloads/flight.jpg">
-<style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#eef4ff,#fffaf3 68%,#fff);color:#15274c;font:16px/1.65 'Pretendard','Segoe UI','Malgun Gothic',sans-serif;word-break:keep-all;min-height:100vh}
-header,main,footer{width:min(1200px,90%);margin:auto}header,footer,.row,figcaption,.brand,a.cta{display:flex;align-items:center;justify-content:space-between;gap:14px}
-header{height:82px;border-bottom:1px solid #192e511f}.brand{font-size:17px;font-weight:800;letter-spacing:-.4px;gap:10px}a{color:inherit;text-underline-offset:4px}a:hover{color:#2353c8}a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #2462ed;outline-offset:5px}
-header a,footer,figcaption,.note{font-size:14px;color:#485979}header a{text-decoration:none;font-weight:600}
-.hero{display:grid;grid-template-columns:4fr 6.4fr;align-items:center;gap:4%;padding:clamp(52px,6vw,94px) 0 58px}
-.version{font:700 13px/1.4 Consolas,monospace;color:#3658a8;letter-spacing:.045em}
-h1{font-size:clamp(38px,4.45vw,65px);letter-spacing:-.077em;line-height:1.2;margin:16px 0 20px;font-weight:900}
-p{margin:0}.lead{font-size:clamp(16px,1.36vw,19px);color:#405172;line-height:1.75;letter-spacing:-.03em}
-.actions{margin:32px 0 12px;display:flex;align-items:flex-start;flex-direction:column;gap:16px}
-a.cta{padding:16px 24px;background:#204ecd;color:white;text-decoration:none;border-radius:12px;font-weight:700;box-shadow:0 7px 15px #234ca621;gap:12px}
-a.cta:hover{background:#153897}a.cta small{font-weight:500;color:#e3ecff}
-.zip{font-size:15px;font-weight:600}.meta{font-size:13px;color:#55627d;margin-top:20px}
-figure{margin:0;min-width:0}video{display:block;width:100%;aspect-ratio:16/9;background:#172947;border-radius:18px;box-shadow:0 18px 44px #23296526}figcaption{margin-top:16px;flex-wrap:wrap;gap:4px}
-.info{border-block:1px solid #bbc5d8;padding:28px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:4%}
-h2{font-size:18px;letter-spacing:-.04em;margin:0 0 8px}h2 span{color:#3a61c2;font:700 14px Consolas,monospace;margin-right:10px}
-.info p,details p{font-size:15px;color:#435370}.note{padding:24px 0 12px}.note strong{color:#823e1c}
-details{padding:13px 0;border-bottom:1px solid #192e511c}summary{cursor:pointer;font-weight:650}details p{margin-top:9px}code{overflow-wrap:anywhere}
-footer{padding:32px 0;flex-wrap:wrap}footer a{margin-right:16px}
-@media(max-width:920px){.hero{grid-template-columns:1fr;gap:28px;padding:30px 0}figure{grid-row:1}main,header,footer{max-width:680px}.info{grid-template-columns:1fr;gap:22px}.actions{margin-top:22px}.meta{margin-top:16px}h1{font-size:clamp(38px,8vw,54px);margin:10px 0 14px}.lead br{display:none}header{height:65px}.brand{font-size:15px}header a,figcaption{font-size:12px}video{border-radius:12px}figcaption{margin-top:10px}}
-@media(max-width:440px){a.cta{width:100%;justify-content:center;padding:16px 6px;gap:8px;font-size:15px}.actions{align-items:center}.meta{text-align:center;font-size:12px}.brand{gap:6px}footer{font-size:13px}}
-</style></head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>이륙하라 16기 | Windows 바탕화면 v1.0.0-rc.2</title>
+  <meta name="description" content="이륙하라 16기 v1.0.0-rc.2 Windows 다운로드. 금빛 종이비행기 버튼에서 배경화면, 폴더와 아이콘, 위젯을 고르고 원래 설정으로 돌릴 수 있습니다.">
+  <meta property="og:title" content="이륙하라 16기 | Windows 바탕화면 v1.0.0-rc.2">
+  <meta property="og:image" content="https://lmg3111977.github.io/ssafy-live-wallpaper-downloads/flight.jpg">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182a47;
+      --muted: #4c5b73;
+      --line: #cbd6e5;
+      --surface: #f5f8fc;
+      --blue: #214eb5;
+      --gold: #ffce72;
+      font: 16px/1.65 "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; word-break: keep-all; }
+    header, main, footer { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    a { color: inherit; text-underline-offset: .25em; }
+    a:hover { color: var(--blue); }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+    img, svg { display: block; }
+    p, figure { margin: 0; }
+    h1, h2, h3 { margin: 0; line-height: 1.2; letter-spacing: -.045em; }
+    h1 { font-size: clamp(2.6rem, 5vw, 4.15rem); font-weight: 850; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.05rem); }
+    h3 { font-size: 1.02rem; }
+    header, footer, .brand, nav, .actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    header, footer { justify-content: space-between; min-height: 72px; }
+    header { border-bottom: 1px solid var(--line); }
+    nav { font-size: .9rem; }
+    nav a { text-decoration: none; }
+    .brand { font-weight: 750; gap: 9px; }
+    .hero { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 68px); align-items: center; padding-block: clamp(34px, 7vw, 94px); }
+    .version, .caption, .note, footer { color: var(--muted); font-size: .875rem; }
+    .version { margin-bottom: 12px; font-weight: 650; }
+    .lead { margin-top: 16px; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem); }
+    .actions { flex-wrap: wrap; margin-top: 24px; gap: 10px; }
+    .download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 8px;
+      text-decoration: none; font-weight: 720; font-size: .92rem;
+    }
+    .download.primary { border-color: var(--blue); background: var(--blue); color: white; }
+    .download.primary:hover { background: #163b93; }
+    .download.secondary:hover { border-color: var(--blue); }
+    .note { margin-top: 12px; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--ink); }
+    .caption { margin-top: 8px; }
+    .setup {
+      display: grid; grid-template-columns: 60px minmax(0, 1fr); align-items: start;
+      column-gap: 24px; padding: clamp(22px, 4vw, 40px);
+      background: #e8effa; border: 1px solid #d5e1f1; border-radius: 14px;
+    }
+    .setup-icon { display: grid; place-items: center; width: 58px; height: 58px; background: var(--ink); border-radius: 12px; }
+    .setup p { margin-top: 10px; max-width: 64ch; }
+    code { overflow-wrap: anywhere; font-family: Consolas, monospace; }
+    .tabs { list-style: none; padding: 0; margin: 14px 0 0; display: flex; gap: 7px 18px; flex-wrap: wrap; font-weight: 670; font-size: .94rem; }
+    .feature { display: grid; grid-template-columns: minmax(0, .67fr) minmax(0, 1.33fr); gap: clamp(24px, 5vw, 70px); border-bottom: 1px solid var(--line); padding-block: clamp(30px, 5.5vw, 66px); }
+    .description p { margin-top: 12px; color: var(--muted); max-width: 48ch; }
+    .options { margin: 0; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px 26px; }
+    .options div { border-top: 2px solid var(--line); padding-top: 8px; }
+    dt { font-weight: 750; }
+    dd { margin: 5px 0 0; color: var(--muted); font-size: .94rem; }
+    .icon-tray { padding: clamp(18px, 3vw, 26px); background: #e8effa; border-radius: 12px; }
+    .icon-tray h3:not(:first-child) { margin-top: 18px; }
+    .icons {
+      list-style: none; margin: 8px 0 0; padding: 0;
+      display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 11px 7px;
+    }
+    .icons li { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: .83rem; overflow-wrap: anywhere; }
+    .icons img { width: 46px; height: 46px; }
+    .icons.system { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .icons.app { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .themes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+    .themes img { width: 100%; height: auto; border-radius: 9px; background: var(--ink); }
+    .widget-options { margin-top: 17px; }
+    footer { flex-wrap: wrap; padding-block: 20px; }
+    @media (max-width: 900px) {
+      .hero, .feature { grid-template-columns: minmax(0,1fr); }
+      .feature { gap: 21px; }
+      .description p { max-width: 64ch; }
+    }
+    @media (max-width: 510px) {
+      header, main, footer { width: calc(100% - 28px); }
+      header, nav { gap: 12px; }
+      header { min-height: 62px; }
+      header nav a:last-child { display: none; }
+      .setup { grid-template-columns: 1fr; gap: 12px; }
+      .setup-icon { width: 46px; height: 46px; }
+      .options, .themes { grid-template-columns: minmax(0,1fr); gap: 14px; }
+      .icon-tray { padding-inline: 12px; }
+      .icons li { font-size: .76rem; }
+      .icons img { width: 39px; height: 39px; }
+    }
+  summary{cursor:pointer;font-weight:600;margin-top:14px} .themes a{display:block} .setup-icon{background:none}</style>
+</head>
 <body>
-<header><div class="brand"><svg width="34" height="32" viewBox="0 0 36 32" aria-hidden="true"><path fill="#ffca52" stroke="#172a50" stroke-width="1.7" stroke-linejoin="round" d="M2 13 34 2 23 30l-8-10-6 5 1-8Z"/><path fill="#ef9328" stroke="#172a50" stroke-linejoin="round" stroke-width="1.4" d="M10 17 34 2 15 20l-6 5Z"/></svg>SSAFY 16 · FLIGHT</div><a href="#install">설치와 복원 ↓</a></header>
-<main>
-<section class="hero">
-<div><div class="version">WINDOWS 10 / 11 · 64 BIT</div>
-<h1>이륙하라 16기</h1>
-<p class="lead">쌓피가 날린 금빛 종이비행기를 따라가 보세요. <br>내 PC 시간에 맞춰 공항의 하늘도 바뀝니다.</p>
-<div class="actions">
-<a class="cta" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.1/SSAFY16-Flight-v1.0.0-rc.1-Setup.exe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg>설치 파일 받기 <small>EXE · 19.5 MB</small></a>
-<a class="zip" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.1/SSAFY16-Flight-v1.0.0-rc.1-Windows.zip">직접 압축 풀기용 ZIP · 19.4 MB ↓</a>
-</div>
-<p class="meta">v1.0.0-rc.1 · 미서명 테스트 버전 · 둘 중 하나만 받으세요.</p></div>
-<figure><video aria-label="쌓피의 종이비행기가 여객기로 다가가는 아침 비행 장면" controls playsinline muted preload="none" poster="flight.jpg" width="1152" style="height:auto" src="flight.webm"></video><figcaption><span>실제 배경화면 미리보기 · 아침</span><span>FHD · QHD · 4K</span></figcaption></figure>
-</section>
-<section class="info" id="install">
-<div><h2><span>01</span>파일 열기</h2><p>EXE를 더블클릭하세요. ZIP을 받았다면 새 폴더에 모두 풀고 <code>Install.cmd</code>를 실행하세요.</p></div>
-<div><h2><span>02</span>적용 범위 고르기</h2><p>기본 설정은 정리 폴더 8개와 시스템 아이콘을 적용합니다. 기존 배치를 유지하려면 ‘배경만 적용’을 고르세요.</p></div>
-<div><h2><span>03</span>움직이는 배경 켜기</h2><p>Wallpaper Engine을 사용하거나 Lively 설치를 선택하세요. 둘 다 없으면 종이비행기가 손을 떠난 순간의 정지 화면을 씁니다.</p></div>
-</section>
-<p class="note"><strong>설치 전 확인</strong>　실제 PC의 설치와 복원은 검증 중입니다. Windows에서 실행을 차단하면 보안 설정을 낮추지 마세요.</p>
-<details><summary>원래 바탕화면으로 돌아가려면?</summary><p>같은 EXE를 다시 열어 ‘원본 복원’을 선택하거나 ZIP 폴더의 <code>Restore.cmd</code>를 실행하세요. 정적 배경과 자동 적용한 아이콘이 복원 대상입니다. 라이브 배경은 플레이어에서 이전 배경을 선택하세요. 별도 설치한 앱은 유지됩니다.</p></details>
-<details><summary>위젯에 Google 로그인이 필요한가요?</summary><p>Rainmeter는 선택 설치입니다. 시계, 날씨, 성능 표시와 월간 달력은 Google 계정 없이 사용할 수 있습니다. Google 일정 동기화는 등록된 테스트 계정만 지원합니다.</p></details>
-</main>
-<footer><span>비공식 개인 프로젝트 · 삼성 및 SSAFY 공식 배포물이 아닙니다.</span><div><a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/tag/v1.0.0-rc.1">릴리즈 노트 ↗</a><a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.1/SHA256SUMS.txt">SHA-256</a></div></footer>
-</body></html>
+  <header>
+    <div class="brand">
+      <svg width="30" height="28" viewBox="0 0 36 32" aria-hidden="true"><path fill="#ffca52" stroke="#172a50" stroke-width="1.7" stroke-linejoin="round" d="M2 13 34 2 23 30l-8-10-6 5 1-8Z"/><path fill="#ef9328" stroke="#172a50" stroke-linejoin="round" stroke-width="1.4" d="M10 17 34 2 15 20l-6 5Z"/></svg>
+      SSAFY 16 Flight
+    </div>
+    <nav aria-label="페이지 이동"><a href="#install">설치 방법</a><a href="#restore">원복과 제거</a></nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div>
+        <p class="version">Windows 10/11 64비트 · v1.0.0-rc.2</p>
+        <h1 id="title">이륙하라 16기</h1>
+        <p class="lead">쌓피의 금빛 종이비행기가 내 PC 시간에 맞춰 달라지는 공항 하늘을 날아갑니다.</p>
+        <div class="actions">
+          <a class="download primary" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.2/SSAFY16-Flight-v1.0.0-rc.2-Setup.exe">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M3 16v5h18v-5"/></svg>
+            EXE 다운로드
+          </a>
+          <a class="download secondary" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.2/SSAFY16-Flight-v1.0.0-rc.2-Windows.zip">ZIP 다운로드</a>
+        </div>
+        <p class="note">미서명 테스트 버전입니다. 두 파일 중 하나만 받으세요.</p>
+      </div>
+      <figure>
+        <video aria-label="쌓피의 종이비행기가 여객기로 다가가는 아침 비행 장면" controls playsinline muted preload="none" poster="flight.jpg" width="1152" height="648" src="flight.webm"></video>
+        <figcaption class="caption">라이브 배경의 아침 장면</figcaption>
+      </figure>
+    </section>
+
+    <section class="setup" id="install" aria-labelledby="install-title">
+      <img class="setup-icon" src="assets/plane.png" width="56" height="56" alt="금빛 종이비행기 설정 버튼">
+      <div>
+        <h2 id="install-title">설치 후 금빛 종이비행기를 누르세요</h2>
+        <p>EXE를 실행하세요. ZIP을 받았다면 전체를 압축 해제한 뒤 <code>Install.cmd</code>를 실행하세요.</p>
+        <p>설치하면 앱이 Windows 로그인 시 실행되고, 바탕화면 오른쪽 위에 금빛 종이비행기 버튼이 표시됩니다. 배경화면, 폴더, 아이콘과 위젯은 설정에서 선택하고 적용할 때 바뀝니다.</p>
+        <ul class="tabs" aria-label="설정 탭">
+          <li><a href="#wallpaper">배경화면</a></li>
+          <li><a href="#folders">폴더와 아이콘</a></li>
+          <li><a href="#widgets">위젯</a></li>
+          <li><a href="#restore">원복과 제거</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="feature" id="wallpaper">
+      <div class="description">
+        <h2>배경화면</h2>
+        <p>종이비행기가 손을 떠난 2.3초 장면을 고정하거나, 여객기를 향해 날아가는 모습을 볼 수 있습니다.</p>
+      </div>
+      <dl class="options">
+        <div><dt>정적 배경</dt><dd>FHD(1920×1080), QHD(2560×1440), 4K(3840×2160)를 제공합니다.</dd></div>
+        <div><dt>Windows 테마</dt><dd>정적 배경과 강조색, 내 PC·휴지통 등 시스템 아이콘이 함께 바뀝니다.</dd></div>
+        <div><dt>Wallpaper Engine</dt><dd>이미 사용하는 플레이어에서 라이브 배경을 열 수 있습니다.</dd></div>
+        <div><dt>Lively Wallpaper</dt><dd>설정에서 설치를 선택하면 Lively로 라이브 배경을 적용할 수 있습니다.</dd></div>
+      </dl>
+    </section>
+
+    <section class="feature" id="folders">
+      <div class="description">
+        <h2>폴더와 아이콘</h2>
+        <p>정리 폴더 8개와 Windows 시스템 아이콘을 선택해 적용하세요. 지원하는 앱 바로가기도 골라서 바꿀 수 있습니다.</p>
+        <p>기존 파일은 이동하지 않습니다. 개별 로컬 폴더에는 27종 중 하나를 골라 적용할 수 있습니다.</p>
+      </div>
+      <div class="icon-tray">
+        <h3>정리 폴더</h3>
+        <ul class="icons">
+          <li><img src="assets/temp.png" alt="" width="112" height="112" loading="lazy"><span>00_임시</span></li>
+          <li><img src="assets/shortcuts.png" alt="" width="112" height="112" loading="lazy"><span>05_바로가기</span></li>
+          <li><img src="assets/projects.png" alt="" width="112" height="112" loading="lazy"><span>10_개인프로젝트</span></li>
+          <li><img src="assets/ssafy.png" alt="" width="112" height="112" loading="lazy"><span>20_SSAFY</span></li>
+          <li><img src="assets/certificate.png" alt="" width="112" height="112" loading="lazy"><span>30_자격증</span></li>
+          <li><img src="assets/hobby.png" alt="" width="112" height="112" loading="lazy"><span>40_취미</span></li>
+          <li><img src="assets/tools.png" alt="" width="112" height="112" loading="lazy"><span>50_도구</span></li>
+          <li><img src="assets/archive.png" alt="" width="112" height="112" loading="lazy"><span>99_보관</span></li>
+        </ul>
+        <h3>시스템 아이콘</h3>
+        <ul class="icons system">
+          <li><img src="assets/this-pc.png" alt="" width="112" height="112" loading="lazy"><span>내 PC</span></li>
+          <li><img src="assets/user-files.png" alt="" width="112" height="112" loading="lazy"><span>사용자 파일</span></li>
+          <li><img src="assets/network.png" alt="" width="112" height="112" loading="lazy"><span>네트워크</span></li>
+          <li><img src="assets/control-panel.png" alt="" width="112" height="112" loading="lazy"><span>제어판</span></li>
+          <li><img src="assets/recycle-empty.png" alt="" width="112" height="112" loading="lazy"><span>휴지통 (비어 있음)</span></li>
+          <li><img src="assets/recycle-full.png" alt="" width="112" height="112" loading="lazy"><span>휴지통 (가득 참)</span></li>
+        </ul>
+        <h3>앱 아이콘 예시</h3>
+        <ul class="icons app">
+          <li><img src="assets/browser.png" alt="" width="112" height="112" loading="lazy"><span>브라우저</span></li>
+          <li><img src="assets/code.png" alt="" width="112" height="112" loading="lazy"><span>Visual Studio Code</span></li>
+          <li><img src="assets/terminal.png" alt="" width="112" height="112" loading="lazy"><span>터미널</span></li>
+        </ul>
+        <details><summary>개별 폴더용 아이콘 10종 더 보기</summary>
+        <ul class="icons"><li><img src="assets/folder.png" alt="" width="112" height="112" loading="lazy"><span>폴더</span></li>
+<li><img src="assets/desktop.png" alt="" width="112" height="112" loading="lazy"><span>바탕 화면</span></li>
+<li><img src="assets/documents.png" alt="" width="112" height="112" loading="lazy"><span>문서</span></li>
+<li><img src="assets/downloads.png" alt="" width="112" height="112" loading="lazy"><span>다운로드</span></li>
+<li><img src="assets/music.png" alt="" width="112" height="112" loading="lazy"><span>음악</span></li>
+<li><img src="assets/pictures.png" alt="" width="112" height="112" loading="lazy"><span>사진</span></li>
+<li><img src="assets/video.png" alt="" width="112" height="112" loading="lazy"><span>동영상</span></li>
+<li><img src="assets/settings.png" alt="" width="112" height="112" loading="lazy"><span>설정</span></li>
+<li><img src="assets/files.png" alt="" width="112" height="112" loading="lazy"><span>파일 탐색기</span></li>
+<li><img src="assets/vault.png" alt="" width="112" height="112" loading="lazy"><span>자료함</span></li></ul></details>
+      </div>
+    </section>
+
+    <section class="feature" id="widgets">
+      <div class="description">
+        <h2>위젯</h2>
+        <p>날씨, 시간, 성능, 캘린더 중 필요한 항목만 표시하세요. Rainmeter가 이미 설치돼 있으면 그대로 쓰고, 없으면 설정에서 동의 후 설치할 수 있습니다.</p>
+        <p>다크와 라이트 중 테마를 선택할 수 있습니다. 캘린더의 톱니바퀴에서도 위젯 설정을 열 수 있습니다.</p>
+      </div>
+      <div>
+        <div class="themes">
+          <figure><a href="assets/widgets-dark.webp" title="크게 보기"><img src="assets/widgets-dark.webp" width="1380" height="644" alt="시간, 날씨, 성능, 월간 캘린더의 다크 테마 배치" loading="lazy"></a><figcaption class="caption">다크 테마 예시</figcaption></figure>
+          <figure><a href="assets/widgets-light.webp" title="크게 보기"><img src="assets/widgets-light.webp" width="1380" height="644" alt="시간, 날씨, 성능, 월간 캘린더의 라이트 테마 배치" loading="lazy"></a><figcaption class="caption">라이트 테마 예시</figcaption></figure>
+        </div>
+        <dl class="options widget-options">
+          <div><dt>날씨</dt><dd>서울, 대전, 광주, 구미, 부산 중 선택합니다. 데이터는 Open-Meteo에서 가져옵니다.</dd></div>
+          <div><dt>성능</dt><dd>좌우 화살표로 CPU, 메모리, GPU, VRAM, 전체 표시를 전환합니다.</dd></div>
+          <div><dt>시간</dt><dd>PC의 현재 시간과 날짜를 표시합니다.</dd></div>
+          <div><dt>캘린더</dt><dd>월간 달력은 바로 사용할 수 있습니다. Google 일정 연동은 등록된 테스트 계정으로 이용할 수 있습니다.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="feature" id="restore">
+      <div class="description">
+        <h2>원복과 제거</h2>
+        <p>금빛 종이비행기에서 ‘원복과 제거’를 열면 필요한 항목만 되돌릴 수 있습니다.</p>
+      </div>
+      <dl class="options">
+        <div><dt>원복</dt><dd>앱에서 적용한 정적 배경·테마, 폴더·아이콘, 위젯 중 원하는 항목을 조합하거나 전체를 원복합니다. 위젯은 이 앱의 스킨만 꺼집니다.</dd></div>
+        <div><dt>라이브 배경</dt><dd>Wallpaper Engine에서는 직접 이전 배경을 선택하세요. Lively는 이전 배치를 확인할 수 있을 때 복원합니다.</dd></div>
+        <div><dt>앱 제거</dt><dd>원복 후 앱과 자동 시작, 종이비행기 버튼을 지웁니다. 외부 플레이어와 Rainmeter는 남습니다.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <span>비공식 개인 프로젝트</span>
+    <nav aria-label="릴리스 정보">
+      <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/tag/v1.0.0-rc.2">릴리스 노트</a>
+      <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.0-rc.2/SHA256SUMS.txt">SHA-256</a>
+    </nav>
+  </footer>
+</body>
+</html>
