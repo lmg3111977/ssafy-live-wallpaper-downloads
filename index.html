@@ -127,7 +127,7 @@
     .sizes { width: 100%; border-collapse: collapse; }
     .sizes th, .sizes td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     .sizes td small { display: block; color: var(--muted); font-size: .875rem; }
-    .sizes a { display: inline-block; padding-block: 4px; font-weight: 700; color: var(--blue); }
+    .sizes a { display: inline-block; white-space: nowrap; padding-block: 4px; font-weight: 700; color: var(--blue); }
   summary{cursor:pointer;font-weight:600;margin-top:14px} .themes a{display:block} .setup-icon{background:none}</style>
 </head>
 <body>
@@ -339,9 +339,9 @@
         <table class="sizes">
           <thead><tr><th scope="col">크기</th><th scope="col">나눈 값</th><th scope="col">낮</th><th scope="col">밤</th></tr></thead>
           <tbody>
-          <tr><th scope="row">큰 화면</th><td>1400 이상<small>2560×1440 배율 100%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Big.zip" download>낮 ZIP</a><small>6.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Big.zip" download>밤 ZIP</a><small>6.3 MB</small></td></tr>
-          <tr><th scope="row">기본</th><td>1080~1399<small>1920×1080 배율 100%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Standard.zip" download>낮 ZIP</a><small>5.5 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Standard.zip" download>밤 ZIP</a><small>5.4 MB</small></td></tr>
-          <tr><th scope="row">작은 화면</th><td>1079 이하<small>1920×1080 배율 125%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Small.zip" download>낮 ZIP</a><small>2.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Small.zip" download>밤 ZIP</a><small>2.2 MB</small></td></tr>
+          <tr><th scope="row">큰 화면</th><td>1400 이상<small>2560×1440 배율 100%</small><small>3840×2160 배율 150%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Big.zip" download aria-label="낮 ZIP, 큰 화면">낮 ZIP</a><small>6.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Big.zip" download aria-label="밤 ZIP, 큰 화면">밤 ZIP</a><small>6.3 MB</small></td></tr>
+          <tr><th scope="row">기본</th><td>1080~1399<small>1920×1080 배율 100%</small><small>3840×2160 배율 200%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Standard.zip" download aria-label="낮 ZIP, 기본">낮 ZIP</a><small>5.5 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Standard.zip" download aria-label="밤 ZIP, 기본">밤 ZIP</a><small>5.4 MB</small></td></tr>
+          <tr><th scope="row">작은 화면</th><td>1079 이하<small>1920×1080 배율 125%, 150%</small><small>2560×1440 배율 150%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Small.zip" download aria-label="낮 ZIP, 작은 화면">낮 ZIP</a><small>2.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Small.zip" download aria-label="밤 ZIP, 작은 화면">밤 ZIP</a><small>2.2 MB</small></td></tr>
           </tbody>
         </table>
       </section>
@@ -355,7 +355,7 @@
           <ol class="steps">
             <li>받은 ZIP을 옮기지 않을 위치에 풉니다.</li>
             <li>Chrome 주소창에 <code>chrome://extensions</code>를 입력하고 오른쪽 위 <b>개발자 모드</b>를 켭니다.</li>
-            <li><b>압축해제된 확장 프로그램 로드</b>를 누르고 <code>manifest.json</code>이 바로 보이는 폴더를 고릅니다.</li>
+            <li><b>압축해제된 확장 프로그램 로드</b>를 누르고 압축을 푼 폴더를 고릅니다. 그 안에 같은 이름의 폴더가 또 있으면 안쪽 폴더를 고르세요. 고를 폴더를 열었을 때 <code>images</code> 폴더가 바로 보이면 맞습니다. <code>images</code> 자체를 고르지는 마세요.</li>
             <li>새 탭을 엽니다.</li>
           </ol>
           <p class="note">설치한 뒤에는 폴더를 옮기거나 지우지 마세요. ZIP으로 설치한 테마는 자동으로 업데이트되지 않습니다.</p>
@@ -387,7 +387,7 @@
   <script>
     const products = document.querySelectorAll('.products a');
     function markProduct() {
-      const chrome = !!document.querySelector('#chrome:target, #chrome :target');
+      const chrome = document.getElementById('chrome').contains(document.getElementById(location.hash.slice(1)));
       products.forEach((link, i) => link.setAttribute('aria-current', i === Number(chrome) ? 'page' : 'false'));
     }
     addEventListener('hashchange', markProduct);
