@@ -4,9 +4,9 @@
   <meta name="google-site-verification" content="EvQ1NlDz-fwbI6G6DI_5dKs64NIsa4yVyTnUlLyBnQc" />
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>이륙하라 16기 | Windows 바탕화면 v1.0.9</title>
-  <meta name="description" content="이륙하라 16기 v1.0.9 Windows 다운로드. 금빛 종이비행기 버튼에서 배경화면, 폴더와 아이콘, 위젯, 커서를 고르고 원래 설정으로 돌릴 수 있습니다.">
-  <meta property="og:title" content="이륙하라 16기 | Windows 바탕화면 v1.0.9">
+  <title>이륙하라 16기 | Windows 바탕화면 v1.0.9와 Chrome 테마</title>
+  <meta name="description" content="이륙하라 16기 v1.0.9 Windows 다운로드. 금빛 종이비행기 버튼에서 배경화면, 폴더와 아이콘, 위젯, 커서를 고르고 원래 설정으로 돌릴 수 있습니다. 쌓피 Chrome 테마도 받을 수 있습니다.">
+  <meta property="og:title" content="이륙하라 16기 | Windows 바탕화면 v1.0.9와 Chrome 테마">
   <meta property="og:image" content="https://lmg3111977.github.io/ssafy-live-wallpaper-downloads/flight.jpg?v=100">
   <style>
     :root {
@@ -105,7 +105,7 @@
       header, main, footer { width: calc(100% - 28px); }
       header, nav { gap: 12px; }
       header { min-height: 62px; }
-      header nav a:last-child { display: none; }
+      header .for-windows a:last-child { display: none; }
       .setup { grid-template-columns: 1fr; gap: 12px; }
       .setup-icon { width: 46px; height: 46px; }
       .options, .themes { grid-template-columns: minmax(0,1fr); gap: 14px; }
@@ -113,6 +113,21 @@
       .icons li { font-size: .76rem; }
       .icons img { width: 39px; height: 39px; }
     }
+    .products { display: grid; grid-template-columns: 1fr 1fr; }
+    .products a { padding: 14px 8px; border-bottom: 3px solid var(--line); text-align: center; text-decoration: none; font-size: 1.1rem; font-weight: 750; }
+    .products a[aria-current="page"] { border-color: var(--blue); background: #e8effa; }
+    .products a:focus-visible { outline-offset: -3px; }
+    .intro { padding-block: 16px 12px; color: var(--muted); }
+    #windows, #chrome { scroll-margin-top: 200px; }
+    body:has(#chrome:target, #chrome :target) .for-windows,
+    body:not(:has(#chrome:target, #chrome :target)) .for-chrome { display: none; }
+    .shot { width: 100%; height: auto; border-radius: 14px; }
+    .steps { margin: 12px 0 0; padding-left: 1.4em; max-width: 64ch; }
+    .steps li { margin-top: 6px; }
+    .sizes { width: 100%; border-collapse: collapse; }
+    .sizes th, .sizes td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .sizes td small { display: block; color: var(--muted); font-size: .875rem; }
+    .sizes a { display: inline-block; padding-block: 4px; font-weight: 700; color: var(--blue); }
   summary{cursor:pointer;font-weight:600;margin-top:14px} .themes a{display:block} .setup-icon{background:none}</style>
 </head>
 <body>
@@ -121,10 +136,15 @@
       <svg width="30" height="28" viewBox="0 0 36 32" aria-hidden="true"><path fill="#ffca52" stroke="#172a50" stroke-width="1.7" stroke-linejoin="round" d="M2 13 34 2 23 30l-8-10-6 5 1-8Z"/><path fill="#ef9328" stroke="#172a50" stroke-linejoin="round" stroke-width="1.4" d="M10 17 34 2 15 20l-6 5Z"/></svg>
       SSAFY 16 Flight
     </div>
-    <nav aria-label="페이지 이동"><a href="#install">설치 방법</a><a href="#restore">원복과 제거</a></nav>
+    <nav class="for-windows" aria-label="페이지 이동"><a href="#install">설치 방법</a><a href="#restore">원복과 제거</a></nav>
+    <nav class="for-chrome" aria-label="페이지 이동"><a href="#chrome-install">설치 방법</a><a href="#chrome-restore">되돌리기</a></nav>
   </header>
 
   <main>
+    <p class="intro">쌓피와 함께 이륙하는 바탕화면과 브라우저</p>
+    <nav class="products" aria-label="제품 선택"><a href="#windows" aria-current="page">Windows 바탕화면</a><a href="#chrome">Chrome 테마</a></nav>
+
+    <div class="for-windows" id="windows">
     <section class="hero" aria-labelledby="title">
       <div>
         <p class="version">Windows 10/11 64비트 · v1.0.9</p>
@@ -148,7 +168,7 @@
     <details id="verify">
       <summary>파일 확인 · Windows에서 경고가 뜨는 이유</summary>
       <p>이 앱에는 코드 서명이 없어 Windows가 게시자를 확인할 수 없거나 SmartScreen 경고를 표시할 수 있습니다. 보안 설정을 끄지 마세요. 출처가 의심되거나 파일이 일치하지 않으면 실행하지 마세요.</p>
-      <p><label for="local-file">내려받은 EXE 또는 ZIP을 선택하세요.</label> 브라우저에서 v1.0.9의 <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.9/SHA256SUMS.txt">공개 SHA-256</a>과 비교합니다. 파일은 이 기기에 그대로 남습니다.</p>
+      <p><label for="local-file">내려받은 Windows용 EXE 또는 ZIP을 선택하세요.</label> 브라우저에서 v1.0.9의 <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.9/SHA256SUMS.txt">공개 SHA-256</a>과 비교합니다. 파일은 이 기기에 그대로 남습니다.</p>
       <input type="file" accept=".exe,.zip" id="local-file" aria-describedby="result">
       <output for="local-file" id="result" role="status"></output>
       <p class="note">해시 일치는 배포 파일과 내용이 같다는 뜻입니다. 게시자 신원이나 파일의 안전성을 보증하지 않습니다.</p>
@@ -286,17 +306,92 @@
         <div><dt>앱 제거</dt><dd>원복 후 앱과 자동 시작, 종이비행기 버튼을 지웁니다. 외부 플레이어와 Rainmeter는 남습니다.</dd></div>
       </dl>
     </section>
+    </div>
+
+    <div class="for-chrome" id="chrome">
+      <section class="hero" aria-labelledby="chrome-title">
+        <div>
+          <p class="version">PC용 Chrome · v0.6.1</p>
+          <h1 id="chrome-title">쌓피 Chrome 테마</h1>
+          <p class="lead">Chrome의 탭 줄과 새 탭을 쌓피와 다섯 캠퍼스로 꾸밉니다. Google 검색창과 바로가기는 그대로 쓸 수 있습니다.</p>
+          <div class="actions">
+            <a class="download primary" href="#chrome-zip">화면에 맞는 ZIP 고르기</a>
+          </div>
+          <p class="note">Chrome 웹스토어판은 심사 중입니다. 지금은 ZIP으로 설치할 수 있습니다.</p>
+        </div>
+        <figure>
+          <img class="shot" loading="lazy" src="chrome/newtab.webp" width="1600" height="870" alt="파란 하늘 아래 쌓피와 캠퍼스 건물이 있는 Chrome 새 탭">
+          <figcaption class="caption">큰 화면용 낮 테마를 설치한 새 탭</figcaption>
+        </figure>
+      </section>
+
+      <section class="themes" aria-label="낮과 밤 테마">
+        <figure><a href="chrome/day.webp" title="크게 보기"><img src="chrome/day.webp" width="1280" height="800" alt="파란 하늘의 낮 테마" loading="lazy"></a><figcaption class="caption">낮 · 기본 크기를 세로로 큰 창에서 본 모습</figcaption></figure>
+        <figure><a href="chrome/night.webp" title="크게 보기"><img src="chrome/night.webp" width="1280" height="800" alt="보라 하늘의 밤 테마" loading="lazy"></a><figcaption class="caption">밤 · 기본 크기를 세로로 큰 창에서 본 모습</figcaption></figure>
+      </section>
+
+      <section class="feature" id="chrome-zip">
+        <div class="description">
+          <h2>화면에 맞는 ZIP</h2>
+          <p>낮과 밤 중 하나만 고르세요. 모니터의 세로 해상도를 Windows 배율로 나눈 값이 기준입니다. 예를 들어 1080 ÷ 125% = 864이면 작은 화면입니다.</p>
+          <p>두 값은 Windows 설정 → 시스템 → 디스플레이에 있습니다. 활주로는 기본 크기에만 있고, 창이 세로로 클 때 보입니다.</p>
+        </div>
+        <table class="sizes">
+          <thead><tr><th scope="col">크기</th><th scope="col">나눈 값</th><th scope="col">낮</th><th scope="col">밤</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">큰 화면</th><td>1400 이상<small>2560×1440 배율 100%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Big.zip" download>낮 ZIP</a><small>6.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Big.zip" download>밤 ZIP</a><small>6.3 MB</small></td></tr>
+          <tr><th scope="row">기본</th><td>1080~1399<small>1920×1080 배율 100%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Standard.zip" download>낮 ZIP</a><small>5.5 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Standard.zip" download>밤 ZIP</a><small>5.4 MB</small></td></tr>
+          <tr><th scope="row">작은 화면</th><td>1079 이하<small>1920×1080 배율 125%</small></td><td><a href="chrome/SSAFY16-Chrome-Day-Small.zip" download>낮 ZIP</a><small>2.3 MB</small></td><td><a href="chrome/SSAFY16-Chrome-Night-Small.zip" download>밤 ZIP</a><small>2.2 MB</small></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="feature" id="chrome-install">
+        <div class="description">
+          <h2>설치 방법</h2>
+          <p>쓰던 Chrome 테마는 이 테마로 바뀝니다. 다시 쓰려면 이전 테마를 새로 설치해야 합니다.</p>
+        </div>
+        <div>
+          <ol class="steps">
+            <li>받은 ZIP을 옮기지 않을 위치에 풉니다.</li>
+            <li>Chrome 주소창에 <code>chrome://extensions</code>를 입력하고 오른쪽 위 <b>개발자 모드</b>를 켭니다.</li>
+            <li><b>압축해제된 확장 프로그램 로드</b>를 누르고 <code>manifest.json</code>이 바로 보이는 폴더를 고릅니다.</li>
+            <li>새 탭을 엽니다.</li>
+          </ol>
+          <p class="note">설치한 뒤에는 폴더를 옮기거나 지우지 마세요. ZIP으로 설치한 테마는 자동으로 업데이트되지 않습니다.</p>
+        </div>
+      </section>
+
+      <section class="feature" id="chrome-restore">
+        <div class="description">
+          <h2>되돌리기와 알아 둘 점</h2>
+        </div>
+        <dl class="options">
+          <div><dt>되돌리기</dt><dd><code>chrome://settings/appearance</code>에서 테마의 ‘기본 설정으로 돌아가기’를 누르세요.</dd></div>
+          <div><dt>창 크기</dt><dd>창이 작으면 책상과 건물, 문구의 가장자리가 잘릴 수 있습니다.</dd></div>
+          <div><dt>움직임</dt><dd>쌓피가 6초에 한 번 눈을 깜빡입니다. 이 움직임은 끌 수 없으며, 움직이는 동안 CPU를 씁니다.</dd></div>
+          <div><dt>시크릿 창</dt><dd>시크릿 창에는 테마가 적용되지 않습니다.</dd></div>
+        </dl>
+      </section>
+    </div>
   </main>
 
   <footer>
-    <span>비공식 개인 프로젝트 · 제작 <a href="https://github.com/lmg3111977">lmg3111977</a></span>
+    <span>삼성과 SSAFY의 공식 배포물이 아닌 비공식 개인 프로젝트 · 제작 <a href="https://github.com/lmg3111977">lmg3111977</a></span>
     <nav aria-label="릴리스 정보">
       <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/tag/v1.0.9">릴리스 노트</a>
-      <a href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.9/SHA256SUMS.txt">SHA-256</a>
+      <a class="for-windows" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/tag/v1.0.9">릴리스 노트</a>
+      <a class="for-windows" href="https://github.com/lmg3111977/ssafy-live-wallpaper-downloads/releases/download/v1.0.9/SHA256SUMS.txt">SHA-256</a>
     </nav>
   </footer>
   <script>
+    const products = document.querySelectorAll('.products a');
+    function markProduct() {
+      const chrome = !!document.querySelector('#chrome:target, #chrome :target');
+      products.forEach((link, i) => link.setAttribute('aria-current', i === Number(chrome) ? 'page' : 'false'));
+    }
+    addEventListener('hashchange', markProduct);
+    markProduct();
     const check = document.getElementById('verify');
     const picker = document.getElementById('local-file');
     const result = document.getElementById('result');
